@@ -29,6 +29,8 @@ BloodChat is designed as a strict **microkernel + composable extensions** framew
 
 ![BloodChat Background Post-Quantum Encryption Trace](assets/bloodchat-crypto.svg)
 
+![BloodChat Post-Quantum Hybrid and I2P Garlic Blind Relay Explainer](assets/bloodchat-pq-i2p.svg)
+
 Every byte leaving `bloodchat-core` is **post-quantum encrypted before it touches either `pkg/p2p` or `pkg/i2p_relay`**. No custom ciphers are invented; BloodChat composes standardized, peer-reviewed primitives:
 
 ### Why Hybrid Post-Quantum (`X25519 + ML-KEM-768`)?
