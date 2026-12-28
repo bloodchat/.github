@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" role="img" aria-label="PowerShell terminal demonstrating BloodChat post-quantum P2P engine startup">
+  <defs>
+    <style>
+      .chrome { fill: #0c172a; stroke: #233b66; stroke-width: 1.2; }
+      .body { fill: #012456; }
+      .title { fill: #cbd5e1; font: 600 11.5px "Segoe UI", ui-sans-serif, system-ui, sans-serif; }
+      .mono { font: 500 12.5px "Cascadia Mono", "Consolas", ui-monospace, monospace; }
+      .ps-prompt { fill: #facc15; }
+      .ps-cmd { fill: #f8fafc; }
+      .ps-flag { fill: #93c5fd; }
+      .ps-ok { fill: #4ade80; }
+      .ps-cyan { fill: #38bdf8; }
+      .ps-dim { fill: #94a3b8; }
+      .ps-err { fill: #fda4af; }
+      .line { opacity: 0; animation: reveal 0.25s ease-out forwards; }
+      .l1 { animation-delay: 0.15s; }
+      .l2 { animation-delay: 0.65s; }
+      .l3 { animation-delay: 1.15s; }
+      .l4 { animation-delay: 1.65s; }
+      .l5 { animation-delay: 2.15s; }
+      .l6 { animation-delay: 2.65s; }
+      .l7 { animation-delay: 3.15s; }
+      .l8 { animation-delay: 3.65s; }
+      .l9 { animation-delay: 4.15s; }
+      .cursor { fill: #f8fafc; animation: blink 1.05s steps(1, end) infinite; }
+      @keyframes reveal {
+        from { opacity: 0; transform: translateY(3px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .line { opacity: 1; animation: none; }
+        .cursor { animation: none; opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Windows Terminal / PowerShell Frame -->
+  <rect class="chrome" x="1" y="1" width="858" height="318" rx="9" />
+  <rect class="body" x="2" y="34" width="856" height="284" rx="0" />
+  <path class="body" d="M 2 308 L 858 308 L 858 310 Q 858 318 850 318 L 10 318 Q 2 318 2 310 Z" />
+
+  <!-- Title Bar -->
+  <rect x="12" y="8" width="18" height="18" rx="3" fill="#012456" stroke="#38bdf8" stroke-width="1" />
+  <text x="16" y="21" class="mono" style="font-size:10px; fill:#38bdf8; font-weight:700">&gt;_</text>
+  <text x="38" y="21" class="title">Windows PowerShell — BloodChat Engine (Blood v0.0.25)</text>
+  <text x="786" y="21" class="mono" style="font-size:11px; fill:#64748b">—   □   ×</text>
+  <line x1="2" y1="34" x2="858" y2="34" stroke="#1e3a5f" stroke-width="1" />
+
+  <!-- Terminal Output Lines -->
+  <g class="mono" transform="translate(18, 60)">
+    <g class="line l1">
+      <text x="0" y="0"><tspan class="ps-prompt">PS C:\bloodchat&gt; </tspan><tspan class="ps-cmd">blood run bloodchat.node </tspan><tspan class="ps-flag">--crypto audited --relay i2p-sam</tspan></text>
+    </g>
+
+    <g class="line l2">
+      <text x="0" y="26"><tspan class="ps-dim">[core]     </tspan><tspan class="ps-cyan">PQNoise_XX</tspan><tspan class="ps-cmd"> ready  suite=X25519+ML-KEM-768  aead=ChaCha20-Poly1305</tspan></text>
+    </g>
+
+    <g class="line l3">
+      <text x="0" y="52"><tspan class="ps-dim">[identity] </tspan><tspan class="ps-cmd">NodeId=4a1f8c...9c02  keystore=Argon2id (unlocked)  sig=Ed25519</tspan></text>
+    </g>
+
+    <g class="line l4">
+      <text x="0" y="78"><tspan class="ps-dim">[p2p]      </tspan><tspan class="ps-ok">LISTENING</tspan><tspan class="ps-cmd">  tcp+udp direct module (std.sys.Net + Poll, linear PeerConn)</tspan></text>
+    </g>
+
+    <g class="line l5">
+      <text x="0" y="104"><tspan class="ps-dim">[i2p_relay]</tspan><tspan class="ps-ok"> CONNECTED</tspan><tspan class="ps-cmd">  SAMv3.3 127.0.0.1:7656  dest=4a1f...9c02.b32.i2p (loopback-only)</tspan></text>
+    </g>
+
+    <g class="line l6">
+      <text x="0" y="130"><tspan class="ps-dim">[mux]      </tspan><tspan class="ps-cmd">Registered extensions: </tspan><tspan class="ps-cyan">bc/identity/1  bc/dm/1  bc/rooms/1  bc/sync/1  bc/media/1</tspan></text>
+    </g>
+
+    <g class="line l7">
+      <text x="0" y="156"><tspan class="ps-dim">[rooms]    </tspan><tspan class="ps-cmd">Merkle DAG synced (pkg/bsqlite)  epoch=4  cipher=SenderKeys/PQ-MLS</tspan></text>
+    </g>
+
+    <g class="line l8">
+      <text x="0" y="182"><tspan class="ps-dim">[media]    </tspan><tspan class="ps-ok">SFrame RFC 9605</tspan><tspan class="ps-cmd"> datagram lane ready  clearnet_leaks=0  alloc_budget=0</tspan></text>
+    </g>
+
+    <g class="line l9">
+      <text x="0" y="214"><tspan class="ps-prompt">PS C:\bloodchat&gt; </tspan><tspan class="ps-cmd">blood build bloodchat </tspan><tspan class="ps-flag">--release --emit cdylib --emit-header bloodchat.h</tspan></text>
+      <rect class="cursor" x="620" y="202" width="8" height="15" />
+    </g>
+  </g>
+
+  <!-- Subtle bottom status bar -->
+  <line x1="2" y1="292" x2="858" y2="292" stroke="#1e3a5f" stroke-width="1" />
+  <text x="18" y="309" class="mono" style="font-size:10.5px; fill:#93c5fd">TARGET: native · cdylib (bloodchat.h)   |   PQ-KEM: FIPS 203 ML-KEM-768   |   BLIND RELAY: I2P ONLY</text>
+</svg>
