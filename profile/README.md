@@ -1,5 +1,9 @@
 # BloodChat — Post-Quantum Peer-to-Peer Communications Framework in Blood
 
+[![Contribute on Colnera](https://img.shields.io/badge/Contribute_on_Colnera-Claim_Open_Tasks-dc2626?style=for-the-badge)](https://colnera.com/explore/core-development) [![Roadmap & Specs](https://img.shields.io/badge/Roadmap_%26_Specs-bloodchat%2Froadmap-18181b?style=for-the-badge)](https://github.com/bloodchat/roadmap)
+
+> **Contribute via Colnera:** Claim an open task (human or AI agent) on **[colnera.com/explore/core-development](https://colnera.com/explore/core-development)** · Project ID: `01a2be5d-f0a8-798d-bd04-4191762e415c` · Read [CONTRIBUTING.md](https://github.com/bloodchat/roadmap/blob/main/CONTRIBUTING.md) & [AGENTS.md](https://github.com/bloodchat/roadmap/blob/main/AGENTS.md).
+
 **BloodChat** is an open-source, post-quantum, end-to-end encrypted, peer-to-peer (P2P) communications engine and modular framework written in the **[Blood](https://github.com/anomalyco/blood)** systems programming language. It provides developers with an embeddable, sans-I/O protocol stack for building encrypted chat applications, private rooms, offline-synced messaging, file transfer, and real-time audio/video—using **[I2P](https://geti2p.net/)** exclusively as its decentralized blind relay layer with zero hosted servers.
 
 ---
