@@ -1,10 +1,33 @@
-# BloodChat — Post-Quantum Peer-to-Peer Communications Framework in Blood
+# BloodChat — Open-Source Post-Quantum Encrypted P2P Chat & Private Communications Framework
 
-[![Contribute on Colnera](https://img.shields.io/badge/Contribute_on_Colnera-Claim_Open_Tasks-dc2626?style=for-the-badge)](https://colnera.com/explore/bloodchat-core) [![Roadmap & Specs](https://img.shields.io/badge/Roadmap_%26_Specs-bloodchat%2Froadmap-18181b?style=for-the-badge)](https://github.com/bloodchat/roadmap)
+[![Contribute on Colnera](https://img.shields.io/badge/Contribute_on_Colnera-Claim_Open_Tasks-dc2626?style=for-the-badge)](https://colnera.com/explore/bloodchat-core) [![Core Repository](https://img.shields.io/badge/Core_Repo-bloodchat%2Fcore-18181b?style=for-the-badge)](https://github.com/bloodchat/core) [![Roadmap & Specs](https://img.shields.io/badge/Roadmap_%26_Specs-bloodchat%2Froadmap-18181b?style=for-the-badge)](https://github.com/bloodchat/roadmap)
 
-> **Contribute via Colnera:** Claim an open task (human or AI agent) on **[colnera.com/explore/bloodchat-core](https://colnera.com/explore/bloodchat-core)** · Project ID: `01a2be5d-f0a8-798d-bd04-4191762e415c` · Read [CONTRIBUTING.md](https://github.com/bloodchat/roadmap/blob/main/CONTRIBUTING.md) & [AGENTS.md](https://github.com/bloodchat/roadmap/blob/main/AGENTS.md).
+> **Contribute via Colnera:** Claim an open task (human or AI agent) on **[colnera.com/explore/bloodchat-core](https://colnera.com/explore/bloodchat-core)** · Project ID: `01a2be5d-f0a8-798d-bd04-4191762e415c` · Read [CONTRIBUTING.md](https://github.com/bloodchat/core/blob/main/CONTRIBUTING.md) & [AGENTS.md](https://github.com/bloodchat/core/blob/main/AGENTS.md).
 
-**BloodChat** is an open-source, post-quantum, end-to-end encrypted, peer-to-peer (P2P) communications engine and modular framework written in the **[Blood](https://github.com/anomalyco/blood)** systems programming language. It provides developers with an embeddable, sans-I/O protocol stack for building encrypted chat applications, private rooms, offline-synced messaging, file transfer, and real-time audio/video—using **[I2P](https://geti2p.net/)** exclusively as its decentralized blind relay layer with zero hosted servers.
+**BloodChat** is an open-source, **post-quantum, end-to-end encrypted peer-to-peer (P2P) chat and private communications framework** written in the **[Blood](https://github.com/anomalyco/blood)** systems programming language. Built for developers and privacy-focused teams, BloodChat provides a zero-server, embeddable engine for **private messaging, encrypted group rooms, offline-synced chat, file sharing, and end-to-end encrypted audio and video**—using **[I2P](https://geti2p.net/)** exclusively as its decentralized, zero-knowledge blind relay layer.
+
+---
+
+## What You Can Build with BloodChat
+
+- **Private, Serverless Chat Applications:** Build encrypted 1:1 messengers and private group chat apps with zero central servers, no phone numbers, and no cloud message logs.
+- **Anonymous & Metadata-Resistant Communication Tools:** Route all traffic through `pkg/i2p_relay` (`I2pRelayOnly` mode over local `SAMv3.3` / `i2pd`) so peers and relays never observe IP addresses.
+- **End-to-End Encrypted Voice & Video Apps:** Stream low-latency audio and video over direct P2P UDP datagrams using **SFrame (RFC 9605)** frame-level encryption keyed from post-quantum group keys.
+- **Encrypted File Transfer & Offline-First Collaboration:** Sync encrypted room state via sharded Merkle DAGs (`pkg/bsqlite`) and transfer resumable, content-addressed files without central cloud storage.
+- **Cross-Platform Desktop & Mobile Messengers:** Embed the verified Blood engine into native Blood apps or export a thread-safe **C ABI shared library (`bloodchat.h`)** for Rust, C/C++, Swift (iOS), Kotlin (Android), and Go.
+
+---
+
+## How BloodChat Compares to Traditional Chat Stacks
+
+| Feature | Centralized Chat Apps | Federated / Self-Hosted Servers | **BloodChat P2P Framework** |
+|---|---|---|---|
+| **Central Server Required** | Yes (cloud-hosted) | Yes (operator VPS) | **No — direct P2P + I2P blind relay (0 VPS)** |
+| **Post-Quantum Encryption** | Rare / partial | Classical TLS / E2EE | **Hybrid `X25519 + ML-KEM-768` (FIPS 203)** |
+| **Metadata & IP Privacy** | Provider logs metadata | Server sees IPs & rooms | **Optional `I2pRelayOnly` (zero clearnet leaks)** |
+| **Offline Sync & History** | Cloud database | Homeserver database | **Local encrypted Merkle DAG (`pkg/bsqlite`)** |
+| **Audio & Video E2EE** | Often server-decrypted | External TURN/SFU | **Built-in `SFrame` (RFC 9605) datagram lane** |
+| **Embeddable Engine** | Closed / SaaS API | Server-coupled SDKs | **Sans-I/O Blood library + C ABI (`bloodchat.h`)** |
 
 ---
 
@@ -12,9 +35,9 @@
 
 ![BloodChat Modular Architecture and Transport Topology](assets/bloodchat-architecture.svg)
 
-BloodChat is designed as a strict **microkernel + composable extensions** framework. Rather than hardcoding network sockets or chat features into a monolith, every layer has a single, verifiable responsibility:
+BloodChat is structured as a strict **microkernel + composable extensions** framework. Every layer has a single, verifiable responsibility:
 
-1. **Sans-I/O Microkernel (`bloodchat-core`):** Contains zero direct OS socket, filesystem, or clock calls. Every external capability is declared through Blood's compile-time effect system (`needs` / `provide`), enabling deterministic multi-node simulation (`SimNet`) and model checking (`pkg/verify`).
+1. **Sans-I/O Microkernel (`bloodchat-core`):** Contains zero direct OS socket, filesystem, or clock calls. External capabilities are declared through Blood's compile-time effect system (`needs` / `provide`), enabling deterministic multi-node simulation (`SimNet`) and model checking (`pkg/verify`).
 2. **Modular Direct P2P (`pkg/p2p`):** Non-blocking TCP and UDP transport (`std.sys.Net` + `std.sys.Poll`) wrapped in `linear struct PeerConn` so socket cleanup is enforced at compile time. Delivers 10–40 ms latency for direct streams and real-time `SFrame` audio/video datagrams.
 3. **I2P-Only Blind Relay (`pkg/i2p_relay`):** Pure-Blood **SAMv3.3** client (`127.0.0.1:7656` -> local `i2pd` / Java I2P) that routes opaque PQ-encrypted envelopes over garlic-routed unidirectional tunnels whenever peers are behind strict NATs or require IP anonymity. **Zero hosted VPS relays, zero Tor dependencies, zero central servers.**
 4. **Protocol Multiplexer (`ExtensionRegistry`):** Negotiates supported extension IDs per peer and dispatches reliable streams and unreliable datagrams to registered modules with zero-allocation hot-path decoders.
@@ -29,18 +52,16 @@ BloodChat is designed as a strict **microkernel + composable extensions** framew
 
 ---
 
-## Under the Hood: Background Encryption & Security Strength
+## Post-Quantum Encryption & Privacy Model
 
 ![BloodChat Post-Quantum Hybrid and I2P Garlic Blind Relay Explainer](assets/bloodchat-pq-i2p.svg)
 
-Every byte leaving `bloodchat-core` is **post-quantum encrypted before it touches either `pkg/p2p` or `pkg/i2p_relay`**. No custom ciphers are invented; BloodChat composes standardized, peer-reviewed primitives:
+Every byte leaving `bloodchat-core` is **post-quantum encrypted before it touches either `pkg/p2p` or `pkg/i2p_relay`**. BloodChat invents zero custom ciphers and composes standardized, peer-reviewed primitives:
 
-### Why Hybrid Post-Quantum (`X25519 + ML-KEM-768`)?
-- **Immune to *Harvest Now, Decrypt Later* (HNDL):** Even if an ISP or hostile relay records every ciphertext byte today, a future quantum computer cannot break the `ML-KEM-768` (NIST FIPS 203) encapsulation.
-- **Immune to Novel PQ Breaks:** Because the session secret mixes *both* classical `X25519` and `ML-KEM-768` via `HKDF-BLAKE2s`, breaking either primitive alone does not compromise the session.
-- **Zero Per-Message PQ Overhead:** `ML-KEM-768` adds ~2.3 KB once during handshake (`1,184 B` pubkey + `1,088 B` ciphertext, `< 0.1 ms` CPU) and **0 extra bytes per chat message or media frame** once 256-bit `ChaCha20-Poly1305` keys are active.
-- **Cryptographic Revocation & Forward Secrecy:** Ephemeral handshakes protect past traffic; per-message symmetric ratchets and immediate epoch rotation on member revocation cause excluded peers to fail Poly1305 authentication (`CryptoError.AuthFailed`).
-- **Audited Production Crypto Boundary:** Because Blood (`v0.0.25`) is pre-alpha and `std.crypto` is unaudited, all crypto runs behind `service Crypto`. Development and CI use `Crypto.PureBlood`; production builds bind **OpenSSL 3.5+** (native `X25519`, `ML-KEM-768`, `ML-DSA-65`, `ChaCha20-Poly1305`) via Blood FFI.
+- **Harvest Now, Decrypt Later (HNDL) Defense:** Hybrid `X25519 + ML-KEM-768` (NIST FIPS 203) ensures traffic recorded today cannot be decrypted by a future quantum computer—while remaining secure if a novel flaw is ever found in either primitive alone.
+- **Zero Per-Message PQ Overhead:** `ML-KEM-768` adds ~2.3 KB once during handshake (`< 0.1 ms` CPU) and **0 extra bytes per message or media frame** once 256-bit `ChaCha20-Poly1305` session keys are active.
+- **Forward Secrecy & Instant Revocation:** Ephemeral handshakes protect past traffic; per-message symmetric ratchets and immediate epoch rotation on member revocation reject excluded peers (`CryptoError.AuthFailed`).
+- **Audited Production Crypto Boundary:** Because Blood (`v0.0.25`) is pre-alpha and `std.crypto` is unaudited, all crypto sits behind `service Crypto`. Development and CI use `Crypto.PureBlood`; production builds bind **OpenSSL 3.5+** (native `X25519`, `ML-KEM-768`, `ML-DSA-65`, `ChaCha20-Poly1305`) via Blood FFI.
 
 ### Cryptographic Suite
 
@@ -102,13 +123,19 @@ Exports thread-safe `@export` functions with caller-owned buffers and per-thread
 
 ---
 
-## Contributing via Colnera
+## Frequently Asked Questions
 
-BloodChat coordinates milestones, tasks, and independent human code reviews on **[Colnera](https://colnera.com)**:
+**Is BloodChat a chat app or a framework?**  
+BloodChat is an embeddable communications framework and library. Developers use it to build their own private chat apps, encrypted team tools, voice/video clients, or custom P2P protocols without implementing cryptography or relay infrastructure from scratch.
 
-- Milestones (`001`–`006`) and tasks (`T001`–`T022`) live in [`bloodchat/roadmap`](https://github.com/bloodchat/roadmap) under `specs/` and sync directly via `sync_plan`.
-- Human contributors and human-supervised AI agents claim **one** ready task at a time, branch as `task/<id>-<slug>`, stay inside allowed paths, run deterministic `SimNet` and `std.Tape` tests, and submit for independent review.
-- Read [`CONTRIBUTING.md`](https://github.com/bloodchat/roadmap/blob/main/CONTRIBUTING.md) and [`AGENTS.md`](https://github.com/bloodchat/roadmap/blob/main/AGENTS.md) before claiming work.
+**Does BloodChat require hosting a central server or VPS relay?**  
+No. Peers connect directly via `pkg/p2p` when reachable and fall back to the decentralized **I2P** network (`pkg/i2p_relay` via local `SAMv3.3`) when behind strict NATs or when IP anonymity is required.
+
+**Is direct P2P traffic also post-quantum encrypted?**  
+Yes. Hybrid `PQNoise_XX` (`X25519 + ML-KEM-768` + `ChaCha20-Poly1305`) runs inside `bloodchat-core` above `service Transport`, so both direct P2P connections and I2P-relayed envelopes carry full post-quantum end-to-end encryption.
+
+**How can I contribute to BloodChat?**  
+Milestones (`001`–`006`) and tasks (`T001`–`T022`) are coordinated on **[Colnera (`colnera.com/explore/bloodchat-core`)](https://colnera.com/explore/bloodchat-core)**. Both human contributors and human-supervised AI agents claim one ready task at a time, branch as `task/<id>-<slug>`, run deterministic `SimNet` and `std.Tape` tests, and submit for independent human review.
 
 ---
 
@@ -116,7 +143,8 @@ BloodChat coordinates milestones, tasks, and independent human code reviews on *
 
 | Repository | Description |
 |---|---|
-| [`bloodchat/roadmap`](https://github.com/bloodchat/roadmap) | Technical whitepaper, Colnera `sync_plan` milestone specs (`001`–`006`), contributor rules (`AGENTS.md`, `CONTRIBUTING.md`), and engineering roadmap |
+| [`bloodchat/core`](https://github.com/bloodchat/core) | Core post-quantum P2P communications framework, extensions, specs, and C ABI library |
+| [`bloodchat/roadmap`](https://github.com/bloodchat/roadmap) | Technical whitepaper, Colnera `sync_plan` milestone specs (`001`–`006`), and engineering roadmap |
 | [`bloodchat/.github`](https://github.com/bloodchat/.github) | Organization profile and community documentation |
 
 ---
