@@ -118,3 +118,13 @@ BloodChat coordinates milestones, tasks, and independent human code reviews on *
 |---|---|
 | [`bloodchat/roadmap`](https://github.com/bloodchat/roadmap) | Technical whitepaper, Colnera `sync_plan` milestone specs (`001`–`006`), contributor rules (`AGENTS.md`, `CONTRIBUTING.md`), and engineering roadmap |
 | [`bloodchat/.github`](https://github.com/bloodchat/.github) | Organization profile and community documentation |
+
+---
+
+## Disclaimer & Limitation of Liability
+
+BloodChat is provided **"AS IS"**, without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, security, or non-infringement.
+
+In no event shall the authors, maintainers, or contributors be held liable or responsible for any claim, damages, data loss, privacy or security breach, legal consequence, or other liability—whether in an action of contract, tort, or otherwise—arising from, out of, or in connection with the use, misuse, or inability to use this framework or any application built upon it.
+
+Users and integrators assume all risk and are solely responsible for evaluating suitability for their threat model, verifying third-party/cryptographic dependencies, and complying with all applicable laws in their jurisdiction. This project is experimental and has not undergone an independent security audit.
