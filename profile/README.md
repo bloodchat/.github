@@ -10,6 +10,8 @@
 
 ## What You Can Build with BloodChat
 
+![What You Can Build with BloodChat](assets/bloodchat-usecases.svg)
+
 - **Private, Serverless Chat Applications:** Build encrypted 1:1 messengers and private group chat apps with zero central servers, no phone numbers, and no cloud message logs.
 - **Anonymous & Metadata-Resistant Communication Tools:** Route all traffic through `pkg/i2p_relay` (`I2pRelayOnly` mode over local `SAMv3.3` / `i2pd`) so peers and relays never observe IP addresses.
 - **End-to-End Encrypted Voice & Video Apps:** Stream low-latency audio and video over direct P2P UDP datagrams using **SFrame (RFC 9605)** frame-level encryption keyed from post-quantum group keys.
