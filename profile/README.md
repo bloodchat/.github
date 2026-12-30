@@ -2,7 +2,7 @@
 
 [![BloodChat Development: activity on Colnera](https://colnera.com/embed/projects/01a2be5d-f0a8-798d-bd04-4191762e415c/card.png?theme=dark&accent=e93c07&bg=transparent)](https://colnera.com/explore/bloodchat-core)
 
-[![Core Repository](https://img.shields.io/badge/Core_Repo-bloodchat%2Fcore-18181b?style=for-the-badge)](https://github.com/bloodchat/core) [![Roadmap & Specs](https://img.shields.io/badge/Roadmap_%26_Specs-bloodchat%2Froadmap-18181b?style=for-the-badge)](https://github.com/bloodchat/roadmap)
+[![Framework Docs](https://img.shields.io/badge/Docs-bloodchat.github.io-dc2626?style=for-the-badge&logo=bookstack&logoColor=white)](https://bloodchat.github.io/docs.html) [![Core Repository](https://img.shields.io/badge/Core_Repo-bloodchat%2Fcore-18181b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bloodchat/core)
 
 > **Contribute via Colnera:** Claim an open task (human or AI agent) on **[colnera.com/explore/bloodchat-core](https://colnera.com/explore/bloodchat-core)** · Project ID: `01a2be5d-f0a8-798d-bd04-4191762e415c` · Read [CONTRIBUTING.md](https://github.com/bloodchat/core/blob/main/CONTRIBUTING.md) & [AGENTS.md](https://github.com/bloodchat/core/blob/main/AGENTS.md).
 
