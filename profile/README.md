@@ -167,7 +167,6 @@ Milestones (`001`–`006`) and tasks (`T001`–`T022`) are coordinated on **[Col
 | Repository | Description |
 |---|---|
 | [`bloodchat/core`](https://github.com/bloodchat/core) | Core post-quantum P2P communications framework, extensions, specs, and C ABI library |
-| [`bloodchat/roadmap`](https://github.com/bloodchat/roadmap) | Technical whitepaper, Colnera `sync_plan` milestone specs (`001`–`006`), and engineering roadmap |
 | [`bloodchat/.github`](https://github.com/bloodchat/.github) | Organization profile and community documentation |
 
 ---
