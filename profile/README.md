@@ -1,11 +1,19 @@
 # BloodChat — Open-Source Post-Quantum Encrypted P2P Chat & Private Communications Framework
 
-<a href="https://colnera.com/explore/bloodchat-core">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://colnera.com/embed/projects/01a2be5d-f0a8-798d-bd04-4191762e415c/card.png?theme=dark&amp;accent=ff0000&amp;bg=transparent">
-    <img alt="BloodChat Development: activity on Colnera" src="https://colnera.com/embed/projects/01a2be5d-f0a8-798d-bd04-4191762e415c/card.png?theme=light&amp;accent=ff0000&amp;bg=transparent" width="440">
-  </picture>
-</a>
+<p>
+  <a href="https://colnera.com/explore/bloodchat-core">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://colnera.com/embed/projects/01a2be5d-f0a8-798d-bd04-4191762e415c/card.png?theme=dark&amp;accent=ff0000&amp;bg=transparent">
+      <img alt="BloodChat Development: activity on Colnera" src="https://colnera.com/embed/projects/01a2be5d-f0a8-798d-bd04-4191762e415c/card.png?theme=light&amp;accent=ff0000&amp;bg=transparent" width="435">
+    </picture>
+  </a>
+  <a href="https://bloodchat.github.io/bloodchat-app.html">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://bloodchat.github.io/assets/bloodchat-app-card-dark.svg">
+      <img alt="BloodChat APP — Sovereign Post-Quantum Chat (Interactive Demo)" src="https://bloodchat.github.io/assets/bloodchat-app-card-light.svg" width="435">
+    </picture>
+  </a>
+</p>
 
 [![Framework Docs](https://img.shields.io/badge/Docs-bloodchat.github.io-dc2626?style=for-the-badge&logo=bookstack&logoColor=white)](https://bloodchat.github.io/docs.html) [![Core Repository](https://img.shields.io/badge/Core_Repo-bloodchat%2Fcore-18181b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bloodchat/core)
 
