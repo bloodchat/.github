@@ -70,7 +70,7 @@ Every byte leaving `bloodchat-core` is **post-quantum encrypted before it touche
 - **Harvest Now, Decrypt Later (HNDL) Defense:** Hybrid `X25519 + ML-KEM-768` (NIST FIPS 203) ensures traffic recorded today cannot be decrypted by a future quantum computer—while remaining secure if a novel flaw is ever found in either primitive alone.
 - **Zero Per-Message PQ Overhead:** `ML-KEM-768` adds ~2.3 KB once during handshake (`< 0.1 ms` CPU) and **0 extra bytes per message or media frame** once 256-bit `ChaCha20-Poly1305` session keys are active.
 - **Forward Secrecy & Instant Revocation:** Ephemeral handshakes protect past traffic; per-message symmetric ratchets and immediate epoch rotation on member revocation reject excluded peers (`CryptoError.AuthFailed`).
-- **Audited Production Crypto Boundary:** Because Blood (`v0.0.25`) is pre-alpha and `std.crypto` is unaudited, all crypto sits behind `service Crypto`. Development and CI use `Crypto.PureBlood`; production builds bind **OpenSSL 3.5+** (native `X25519`, `ML-KEM-768`, `ML-DSA-65`, `ChaCha20-Poly1305`) via Blood FFI.
+- **Audited Production Crypto Boundary:** Because Blood (`v0.0.29`) is pre-alpha and `std.crypto` is unaudited, all crypto sits behind `service Crypto`. Development and CI use `Crypto.PureBlood`; production builds bind **OpenSSL 3.5+** (native `X25519`, `ML-KEM-768`, `ML-DSA-65`, `ChaCha20-Poly1305`) via Blood FFI.
 
 ### Cryptographic Suite
 
